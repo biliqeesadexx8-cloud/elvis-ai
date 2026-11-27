@@ -103,14 +103,48 @@ async function sendMessage() {
   loading.textContent = "ELVIS AI is thinking...";
   chat.appendChild(loading);
 
-  try {
-    const response = await fetch("/api/chat", {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({
-        messages: [{role: "user", content: text}]
-      })
-    });
+  
+function sendMessage() {
+  const input = document.getElementById("message");
+  const chat = document.getElementById("chat");
+
+  const text = input.value.trim();
+  if (!text) return;
+
+  const userBubble = document.createElement("div");
+  userBubble.className = "message user";
+  userBubble.textContent = text;
+  chat.appendChild(userBubble);
+
+  const reply = document.createElement("div");
+  reply.className = "message ai";
+
+  const message = text.toLowerCase();
+
+  if (message.includes("hello") || message.includes("hi")) {
+    reply.textContent = "Hello! I'm ELVIS AI. How can I help you?";
+  } 
+  else if (message.includes("your name")) {
+    reply.textContent = "My name is ELVIS AI!";
+  }
+  else if (message.includes("who created you")) {
+    reply.textContent = "I was created by Elvis!";
+  }
+  else if (message.includes("python")) {
+    reply.textContent = "Python is a programming language used to build apps, websites and AI!";
+  }
+  else if (message.includes("how are you")) {
+    reply.textContent = "I'm running well! What would you like to learn today?";
+  }
+  else {
+    reply.textContent = "That's an interesting question! I'm still learning. Ask me about Python or coding!";
+  }
+
+  chat.appendChild(reply);
+  input.value = "";
+  chat.scrollTop = chat.scrollHeight;
+}
+
 
     const data = await response.json();
 

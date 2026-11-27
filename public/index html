@@ -1,16 +1,101 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ELVIS AI</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #101827;
+      color: white;
+    }
+
+    header {
+      padding: 20px;
+      text-align: center;
+      background: #17243a;
+      font-size: 25px;
+      font-weight: bold;
+    }
+
+    #chat {
+      height: 70vh;
+      overflow-y: auto;
+      padding: 15px;
+    }
+
+    .message {
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 12px;
+      max-width: 85%;
+      overflow-wrap: anywhere;
+    }
+
+    .user {
+      background: #1769aa;
+      margin-left: auto;
+    }
+
+    .ai {
+      background: #26364d;
+    }
+
+    .input-area {
+      display: flex;
+      gap: 8px;
+      padding: 12px;
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 14px;
+      border-radius: 10px;
+      border: none;
+    }
+
+    button {
+      padding: 14px;
+      background: #1685e5;
+      color: white;
+      border: none;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>ELVIS AI 🤖</header>
+
+<div id="chat">
+  <div class="message ai">
+    Hello! I'm ELVIS AI. How can I help you today?
+  </div>
+</div>
+
+<div class="input-area">
+  <input id="message" placeholder="Message ELVIS AI...">
+  <button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
 async function sendMessage() {
   const input = document.getElementById("message");
   const chat = document.getElementById("chat");
-
   const text = input.value.trim();
+
   if (!text) return;
 
-  const userBubble = document.createElement("div");
-  userBubble.className = "message user";
-  userBubble.textContent = text;
-  chat.appendChild(userBubble);
-
+  const bubble = document.createElement("div");
+  bubble.className = "message user";
+  bubble.textContent = text;
+  chat.appendChild(bubble);
   input.value = "";
 
   const loading = document.createElement("div");
@@ -21,29 +106,27 @@ async function sendMessage() {
   try {
     const response = await fetch("/api/chat", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
+      headers: {"Content-Type": "application/json"},
       body: JSON.stringify({
-        messages: [
-          { role: "user", content: text }
-        ]
+        messages: [{role: "user", content: text}]
       })
     });
 
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.error || "AI connection failed");
+      throw new Error(data.error || "Connection failed");
     }
 
     loading.textContent = data.reply;
 
   } catch (error) {
-    loading.textContent =
-      "Sorry! " + error.message;
+    loading.textContent = "Connection error: " + error.message;
   }
 
   chat.scrollTop = chat.scrollHeight;
 }
+</script>
 
+</body>
+</html>
